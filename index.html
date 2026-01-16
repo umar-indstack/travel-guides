@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>TravelGuide | Destination Guides & Travel Tips</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: #fafafa;
+  color: #2c2c2c;
+  line-height: 1.6;
+}
+
+/* Header */
+header {
+  background: #ffffff;
+  box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.header-main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: #f97316;
+  font-style: italic;
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: #2c2c2c;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 15px;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover {
+  color: #f97316;
+}
+
+.header-actions {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.search-bar {
+  position: relative;
+}
+
+.search-bar input {
+  padding: 10px 40px 10px 15px;
+  border: 2px solid #e0e0e0;
+  border-radius: 25px;
+  font-size: 14px;
+  width: 250px;
+  transition: border-color 0.3s;
+}
+
+.search-bar input:focus {
+  outline: none;
+  border-color: #f97316;
+}
+
+.search-icon {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #999;
+}
+
+/* Hero Section */
+.hero {
+  background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+  padding: 100px 20px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=1920&q=80') center/cover no-repeat;
+  opacity: 0.25;
+  z-index: 0;
+}
+
+.hero-container {
+  position: relative;
+  z-index: 1;
+  color: white;
+}
+
+.hero-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 64px;
+  font-weight: 700;
+  margin-bottom: 25px;
+  color: white;
+  font-style: italic;
+}
+
+.hero h1 span {
+  color: #fffbeb;
+}
+
+.hero p {
+  font-size: 20px;
+  color: rgba(255, 255, 255, 0.95);
+  margin-bottom: 40px;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.btn-primary {
+  background: #f97316;
+  color: white;
+  padding: 18px 40px;
+  border: none;
+  border-radius: 5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-size: 16px;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn-primary:hover {
+  background: #ea580c;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(230, 126, 34, 0.3);
+}
+
+/* Popular Destinations */
+.destinations {
+  padding: 80px 20px;
+  background: #ffffff;
+}
+
+.destinations-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 42px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 60px;
+  color: #2c2c2c;
+  font-style: italic;
+}
+
+.destinations-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 30px;
+}
+
+.destination-card {
+  background: #fafafa;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+  transition: all 0.3s;
+  cursor: pointer;
+}
+
+.destination-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+}
+
+.destination-image {
+  width: 100%;
+  height: 250px;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+  overflow: hidden;
+  background-color: #fafafa;
+}
+
+.destination-image::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(249, 115, 22, 0.2) 0%, rgba(234, 88, 12, 0.2) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.destination-badge {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: white;
+  color: #f97316;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  z-index: 1;
+}
+
+.destination-content {
+  padding: 25px;
+}
+
+.destination-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: #2c2c2c;
+}
+
+.destination-location {
+  color: #f97316;
+  font-size: 14px;
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.destination-description {
+  color: #5a5a5a;
+  font-size: 14px;
+  line-height: 1.8;
+  margin-bottom: 20px;
+}
+
+.destination-features {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.feature-tag {
+  background: #f0f0f0;
+  color: #5a5a5a;
+  padding: 5px 12px;
+  border-radius: 15px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.btn-read {
+  width: 100%;
+  padding: 12px;
+  background: #f97316;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn-read:hover {
+  background: #ea580c;
+}
+
+/* Travel Tips */
+.travel-tips {
+  padding: 80px 20px;
+  background: #fafafa;
+}
+
+.travel-tips-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.tips-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+}
+
+.tip-card {
+  background: white;
+  border-radius: 15px;
+  padding: 30px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+  transition: all 0.3s;
+}
+
+.tip-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+}
+
+.tip-icon {
+  font-size: 48px;
+  margin-bottom: 20px;
+}
+
+.tip-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 15px;
+  color: #2c2c2c;
+}
+
+.tip-card p {
+  color: #5a5a5a;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* Categories */
+.categories {
+  padding: 80px 20px;
+  background: #ffffff;
+}
+
+.categories-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 30px;
+}
+
+.category-card {
+  background: #fafafa;
+  border-radius: 15px;
+  padding: 40px 30px;
+  text-align: center;
+  transition: all 0.3s;
+  cursor: pointer;
+  border: 2px solid transparent;
+}
+
+.category-card:hover {
+  border-color: #f97316;
+  transform: translateY(-10px);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+}
+
+.category-icon {
+  font-size: 64px;
+  margin-bottom: 20px;
+}
+
+.category-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: #2c2c2c;
+}
+
+.category-card p {
+  color: #5a5a5a;
+  font-size: 13px;
+}
+
+/* Footer */
+footer {
+  background: #2c2c2c;
+  color: white;
+  padding: 60px 20px 30px;
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+.footer-section h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  color: #f97316;
+  font-style: italic;
+}
+
+.footer-section p,
+.footer-section a {
+  color: #cccccc;
+  text-decoration: none;
+  font-size: 15px;
+  line-height: 2;
+  display: block;
+  transition: color 0.3s;
+}
+
+.footer-section a:hover {
+  color: #f97316;
+}
+
+.footer-bottom {
+  text-align: center;
+  padding-top: 30px;
+  border-top: 1px solid #444;
+  color: #999;
+  font-size: 14px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .header-main {
+    flex-direction: column;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+
+  .search-bar input {
+    width: 100%;
+  }
+
+  .hero h1 {
+    font-size: 36px;
+  }
+
+  .section-title {
+    font-size: 32px;
+  }
+
+  .destinations-grid,
+  .tips-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-main">
+    <div class="logo">📚 TravelGuide</div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#destinations">Destinations</a></li>
+        <li><a href="#tips">Travel Tips</a></li>
+        <li><a href="#categories">Categories</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <div class="search-bar">
+        <input type="text" placeholder="Search guides...">
+        <span class="search-icon">🔍</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-container">
+    <h1>Your Complete <span>Travel Guide</span></h1>
+    <p>Discover comprehensive destination guides, travel tips, and insider knowledge to make your journeys unforgettable.</p>
+    <a href="#destinations" class="btn-primary">Explore Guides</a>
+  </div>
+</section>
+
+<section class="destinations" id="destinations">
+  <div class="destinations-container">
+    <h2 class="section-title">Popular Destinations</h2>
+    <div class="destinations-grid">
+      <div class="destination-card">
+        <div class="destination-image" style="background-image: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80');"></div>
+        <span class="destination-badge">Featured</span>
+        <div class="destination-content">
+          <h3 class="destination-title">Manali Travel Guide</h3>
+          <div class="destination-location">📍 Himachal Pradesh, India</div>
+          <p class="destination-description">Discover the best of Manali with our comprehensive guide. From adventure activities to serene landscapes, find everything you need to plan your perfect trip.</p>
+          <div class="destination-features">
+            <span class="feature-tag">🏔️ Mountains</span>
+            <span class="feature-tag">🏂 Adventure</span>
+            <span class="feature-tag">❄️ Snow</span>
+          </div>
+          <button class="btn-read">Read Guide</button>
+        </div>
+      </div>
+      <div class="destination-card">
+        <div class="destination-image" style="background-image: url('https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?w=800&q=80');"></div>
+        <div class="destination-content">
+          <h3 class="destination-title">Goa Travel Guide</h3>
+          <div class="destination-location">📍 Goa, India</div>
+          <p class="destination-description">Your complete guide to Goa's beaches, nightlife, and culture. Learn about the best beaches, restaurants, and activities for an amazing beach holiday.</p>
+          <div class="destination-features">
+            <span class="feature-tag">🏖️ Beaches</span>
+            <span class="feature-tag">🍹 Nightlife</span>
+            <span class="feature-tag">🌴 Tropical</span>
+          </div>
+          <button class="btn-read">Read Guide</button>
+        </div>
+      </div>
+      <div class="destination-card">
+        <div class="destination-image" style="background-image: url(https://www.mistay.in/travel-blog/content/images/2020/07/travel-4813658_1920.jpg);"></div>
+        <div class="destination-content">
+          <h3 class="destination-title">Delhi Travel Guide</h3>
+          <div class="destination-location">📍 Delhi, India</div>
+          <p class="destination-description">Explore India's capital with our detailed guide. From historical monuments to modern attractions, discover the best of Delhi's rich heritage and culture.</p>
+          <div class="destination-features">
+            <span class="feature-tag">🏛️ Heritage</span>
+            <span class="feature-tag">🍜 Food</span>
+            <span class="feature-tag">🛍️ Shopping</span>
+          </div>
+          <button class="btn-read">Read Guide</button>
+        </div>
+      </div>
+      <div class="destination-card">
+        <div class="destination-image" style="background-image: url(https://tourmyodisha.com/wp-content/uploads/2022/10/Kottayam.jpg);"></div>
+        <div class="destination-content">
+          <h3 class="destination-title">Kerala Travel Guide</h3>
+          <div class="destination-location">📍 Kerala, India</div>
+          <p class="destination-description">Experience God's Own Country with our comprehensive guide. From backwaters to hill stations, discover Kerala's natural beauty and cultural richness.</p>
+          <div class="destination-features">
+            <span class="feature-tag">🚣 Backwaters</span>
+            <span class="feature-tag">🌿 Nature</span>
+            <span class="feature-tag">🧘 Wellness</span>
+          </div>
+          <button class="btn-read">Read Guide</button>
+        </div>
+      </div>
+      <div class="destination-card">
+        <div class="destination-image" style="background-image: url(https://thetravelshots.com/wp-content/uploads/2021/05/Hill-Forts-of-Rajasthan.jpg);"></div>
+        <div class="destination-content">
+          <h3 class="destination-title">Rajasthan Travel Guide</h3>
+          <div class="destination-location">📍 Rajasthan, India</div>
+          <p class="destination-description">Explore the land of kings with our detailed guide. From majestic forts to desert safaris, discover Rajasthan's royal heritage and vibrant culture.</p>
+          <div class="destination-features">
+            <span class="feature-tag">🏰 Forts</span>
+            <span class="feature-tag">🐫 Desert</span>
+            <span class="feature-tag">👑 Royal</span>
+          </div>
+          <button class="btn-read">Read Guide</button>
+        </div>
+      </div>
+      <div class="destination-card">
+        <div class="destination-image" style="background-image: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80');"></div>
+        <div class="destination-content">
+          <h3 class="destination-title">Darjeeling Travel Guide</h3>
+          <div class="destination-location">📍 West Bengal, India</div>
+          <p class="destination-description">Your guide to the Queen of Hills. Discover tea gardens, mountain views, and colonial charm in this beautiful hill station.</p>
+          <div class="destination-features">
+            <span class="feature-tag">🍵 Tea Gardens</span>
+            <span class="feature-tag">⛰️ Hills</span>
+            <span class="feature-tag">🚂 Toy Train</span>
+          </div>
+          <button class="btn-read">Read Guide</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="travel-tips" id="tips">
+  <div class="travel-tips-container">
+    <h2 class="section-title">Essential Travel Tips</h2>
+    <div class="tips-grid">
+      <div class="tip-card">
+        <div class="tip-icon">✈️</div>
+        <h3>Flight Booking Tips</h3>
+        <p>Learn how to find the best flight deals, choose the right time to book, and save money on airfare. Tips for flexible dates and alternative airports.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🏨</div>
+        <h3>Hotel Selection Guide</h3>
+        <p>Discover how to choose the perfect accommodation, read reviews effectively, and get the best value for your money when booking hotels.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🎒</div>
+        <h3>Packing Essentials</h3>
+        <p>Master the art of packing with our comprehensive guide. Learn what to pack, how to pack efficiently, and essential items for different destinations.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">💰</div>
+        <h3>Budget Travel Tips</h3>
+        <p>Travel smart and save money with our budget travel tips. Learn how to find deals, save on food, transportation, and activities.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">📸</div>
+        <h3>Photography Tips</h3>
+        <p>Capture amazing travel photos with our photography guide. Learn composition, lighting, and techniques to document your journeys beautifully.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🌍</div>
+        <h3>Cultural Etiquette</h3>
+        <p>Respect local cultures and traditions with our etiquette guide. Learn about customs, dress codes, and respectful behavior in different countries.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="categories" id="categories">
+  <div class="categories-container">
+    <h2 class="section-title">Guide Categories</h2>
+    <div class="categories-grid">
+      <div class="category-card">
+        <div class="category-icon">🏔️</div>
+        <h3>Mountain Guides</h3>
+        <p>Hill stations & treks</p>
+      </div>
+      <div class="category-card">
+        <div class="category-icon">🏖️</div>
+        <h3>Beach Guides</h3>
+        <p>Coastal destinations</p>
+      </div>
+      <div class="category-card">
+        <div class="category-icon">🏛️</div>
+        <h3>Heritage Guides</h3>
+        <p>Historical sites</p>
+      </div>
+      <div class="category-card">
+        <div class="category-icon">🌴</div>
+        <h3>Nature Guides</h3>
+        <p>Wildlife & parks</p>
+      </div>
+      <div class="category-card">
+        <div class="category-icon">🍜</div>
+        <h3>Food Guides</h3>
+        <p>Culinary experiences</p>
+      </div>
+      <div class="category-card">
+        <div class="category-icon">🎭</div>
+        <h3>Culture Guides</h3>
+        <p>Festivals & traditions</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="footer-content">
+    <div class="footer-section">
+      <h3>TravelGuide</h3>
+      <p>Your trusted source for comprehensive travel guides, tips, and destination information. Plan your perfect trip with confidence.</p>
+    </div>
+    <div class="footer-section">
+      <h3>Quick Links</h3>
+      <a href="#home">Home</a>
+      <a href="#destinations">Destinations</a>
+      <a href="#tips">Travel Tips</a>
+      <a href="#categories">Categories</a>
+    </div>
+    <div class="footer-section">
+      <h3>Resources</h3>
+      <a href="#">Travel Checklist</a>
+      <a href="#">Visa Information</a>
+      <a href="#">Currency Guide</a>
+      <a href="#">Weather Guide</a>
+    </div>
+    <div class="footer-section">
+      <h3>Contact</h3>
+      <p>📞 +91 XXXXXXXXXX</p>
+      <p>✉️ info@travelguide.in</p>
+      <p>📍 Pune, Maharashtra</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2025 TravelGuide. All rights reserved. | Travel smart, travel informed.</p>
+  </div>
+</footer>
+
+</body>
+</html>
